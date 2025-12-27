@@ -1,0 +1,23 @@
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.card {
+    background: var(--bg-panel-soft);
+    border-radius: 14px;
+    padding: 18px;
+    border: 1px solid var(--border-soft);
+}
+
+.card span {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.card strong {
+    font-size: 22px;
+    margin-top: 6px;
+    display: block;
+}

@@ -1,0 +1,143 @@
+<div class="transactions-section">
+    <div class="section-header">
+        <h3>{{ title }}</h3>
+        <button class="add-btn" (click)="openAddForm()" *ngIf="!showAddForm">+ Add</button>
+    </div>
+
+    <!-- Add Form -->
+    <div class="add-form" *ngIf="showAddForm">
+        <div class="form-row">
+            <input type="text" placeholder="Transaction Name" [(ngModel)]="newTransactionName" class="name-input" />
+            <input type="number" placeholder="Monthly Amount" [(ngModel)]="newTransactionUniformAmount"
+                class="amount-input" />
+            <button class="save-btn" (click)="addTransaction()">Add</button>
+            <button class="cancel-btn" (click)="cancelAdd()">Cancel</button>
+        </div>
+
+        <!-- Month Selector -->
+        <div class="month-selector-container">
+            <div class="month-actions">
+                <button class="text-btn" (click)="selectAllMonths()">Select All</button>
+                <button class="text-btn" (click)="selectNoMonths()">Clear</button>
+            </div>
+            <div class="month-selector">
+                <button *ngFor="let m of months; let i = index" class="month-chip"
+                    [class.active]="selectedMonthsState[i]" (click)="toggleMonthSelection(i)">
+                    {{ m }}
+                </button>
+            </div>
+        </div>
+
+        <p class="hint">Amount will be applied to selected months only.</p>
+    </div>
+
+    <!-- Transactions Table -->
+    <table class="transactions-table">
+        <thead>
+            <tr>
+                <th class="name-col">Payment</th>
+                <th *ngFor="let m of months" class="month-col">{{ m }}</th>
+                <th class="total-col">Total</th>
+                <th class="actions-col"></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr *ngFor="let t of transactions">
+                <!-- Name Column -->
+                <td class="name-col">
+                    <span *ngIf="!isEditing(t.id)">{{ t.name }}</span>
+                    <input *ngIf="isEditing(t.id)" type="text" [value]="t.name" (blur)="onNameBlur($event, t.id)"
+                        (keydown.enter)="onNameEnter($event, t.id)" class="name-input-inline" />
+                </td>
+
+                <!-- Month Amount Columns -->
+                <td *ngFor="let m of months; let i = index" class="month-col">
+                    <div class="cell-wrapper">
+                        <input type="number" [value]="getAmount(t, i)" (blur)="onAmountBlur($event, t.id, i)"
+                            (keydown)="onAmountKeydown($event, t.id, i)" class="amount-cell" />
+                        <div class="actual-check">
+                            <button class="check-btn" [class.active]="hasActual(t, i)"
+                                (click)="onActualCheck(t, i, $event)" title="Mark as Paid">
+                                <span *ngIf="hasActual(t, i)">✓</span>
+                            </button>
+                        </div>
+                    </div>
+                </td>
+
+                <!-- Row Total -->
+                <td class="total-col">
+                    <span class="total-value">₹{{ getRowTotal(t) | number }}</span>
+                </td>
+
+                <!-- Actions -->
+                <td class="actions-col">
+                    <button class="icon-btn edit" (click)="isEditing(t.id) ? stopEditing() : startEditing(t.id)"
+                        [title]="isEditing(t.id) ? 'Done' : 'Edit Name'">
+                        {{ isEditing(t.id) ? '✓' : '✏️' }}
+                    </button>
+                    <button class="icon-btn delete" (click)="deleteTransaction(t.id, t.name)" title="Delete">
+                        🗑️
+                    </button>
+                </td>
+            </tr>
+
+            <!-- ... -->
+
+            <!-- Actuals Modal -->
+            <div class="modal-backdrop" *ngIf="showActualModal" (click)="closeActualModal()">
+                <div class="modal" (click)="$event.stopPropagation()">
+                    <h3>Track Actual Transaction</h3>
+                    <p class="subtitle">{{ selectedTransaction?.name }} - {{ months[selectedMonthIndex] }}</p>
+
+                    <div class="field">
+                        <label>Date</label>
+                        <input type="date" [(ngModel)]="actualDate">
+                    </div>
+
+                    <div class="field">
+                        <label>Actual Amount (₹)</label>
+                        <input type="number" [(ngModel)]="actualAmount">
+                    </div>
+
+                    <div class="field" *ngIf="canLinkToGoal()">
+                        <label>Link to Goal (Optional)</label>
+                        <select [(ngModel)]="selectedGoalId">
+                            <option value="">-- No Goal --</option>
+                            <option *ngFor="let g of goals" [value]="g.id">{{ g.name }}</option>
+                        </select>
+                        <p class="hint">Linking counts this amount towards the goal progress.</p>
+                    </div>
+
+                    <div class="actions">
+                        <button class="primary" (click)="saveActual()">Save Actual</button>
+                        <button class="secondary" (click)="closeActualModal()">Cancel</button>
+                    </div>
+
+                    <!-- List existing actuals if any (since multiple allowed) -->
+                    <div class="existing-actuals"
+                        *ngIf="getActuals(selectedTransaction!, selectedMonthIndex).length > 0">
+                        <h4>Existing Entries</h4>
+                        <ul>
+                            <li *ngFor="let act of getActuals(selectedTransaction!, selectedMonthIndex)">
+                                <span>{{ act.date | date:'shortDate' }} - ₹{{ act.amount | number }}</span>
+                                <span *ngIf="act.linkedGoalId" class="tag">Goal Linked</span>
+                                <button class="icon-btn delete-small" (click)="deleteActualEntry(act.id)">×</button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Totals Row -->
+            <tr class="totals-row">
+                <td class="name-col"><strong>TOTAL</strong></td>
+                <td *ngFor="let m of months; let i = index" class="month-col">
+                    <strong>₹{{ getMonthTotal(i) | number }}</strong>
+                </td>
+                <td class="total-col"></td>
+                <td class="actions-col"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

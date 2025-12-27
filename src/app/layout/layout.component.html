@@ -1,0 +1,30 @@
+<div class="app-container">
+    <!-- Left Navigation Sidebar -->
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">💹</span>
+            <span class="logo-text">Finance Planner</span>
+        </div>
+
+        <ul class="nav-list">
+            <li *ngFor="let item of navItems">
+                <a [routerLink]="item.path" routerLinkActive="active" class="nav-item">
+                    <span class="nav-icon">{{ item.icon }}</span>
+                    <span class="nav-label">{{ item.label }}</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <label class="year-label">Plan Year:</label>
+            <select class="year-selector" [value]="currentYear$ | async" (change)="setYear($event)">
+                <option *ngFor="let y of years" [value]="y">{{ y }}</option>
+            </select>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <router-outlet></router-outlet>
+    </main>
+</div>

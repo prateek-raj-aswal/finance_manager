@@ -1,0 +1,18 @@
+<div class="metrics">
+  <div class="card">
+    <span>Avg Needs %</span>
+    <strong>{{ avgNeedsPercent | number:'1.1-1' }}%</strong>
+  </div>
+  <div class="card">
+    <span>Peak Needs Month</span>
+    <strong>{{ peakNeedsMonth }} ({{ peakNeedsPercent | number:'1.0-0' }}%)</strong>
+  </div>
+  <div class="card">
+    <span>Savings Rate</span>
+    <strong>{{ savingsRate | number:'1.1-1' }}%</strong>
+  </div>
+  <div class="card">
+    <span>Investment Consistency</span>
+    <strong>{{ investmentConsistency }}</strong>
+  </div>
+</div>

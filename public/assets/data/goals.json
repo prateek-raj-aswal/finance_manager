@@ -1,0 +1,31 @@
+{
+  "goals": [
+    {
+      "name": "Home",
+      "linkedFunds": ["100 index fund direct"],
+      "monthlySIP": 1000,
+      "targetAmount": 1000000,
+      "currentValue": 0,
+      "liquid": false
+    },
+    {
+      "name": "Studio",
+      "linkedFunds": ["ICICI Prudential Large Cap"],
+      "monthlySIP": 500,
+      "targetAmount": 300000,
+      "currentValue": 0,
+      "liquid": false
+    },
+    {
+      "name": "Emergency fund",
+      "linkedFunds": [
+        "Nippon India liquid",
+        "Aditya Birla Sun Life Liquid"
+      ],
+      "monthlySIP": 1500,
+      "targetAmount": 200000,
+      "currentValue": 0,
+      "liquid": true
+    }
+  ]
+}

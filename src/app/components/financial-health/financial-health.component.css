@@ -1,0 +1,94 @@
+.health-dashboard {
+    background: var(--bg-panel);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border-soft);
+}
+
+.health-dashboard h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.health-section {
+    margin-bottom: 16px;
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.section-header {
+    background: var(--bg-panel-soft);
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.section-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    padding: 16px;
+    background: var(--bg-main);
+}
+
+.metric-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-left: 4px solid transparent;
+}
+
+.metric-card.green {
+    border-left-color: var(--accent-green);
+}
+
+.metric-card.yellow {
+    border-left-color: #ffd43b;
+}
+
+.metric-card.red {
+    border-left-color: #ff6b6b;
+}
+
+.metric-name {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+}
+
+.info-icon {
+    cursor: help;
+    font-size: 14px;
+    opacity: 0.6;
+}
+
+.metric-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.metric-formula {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: monospace;
+    opacity: 0.8;
+}

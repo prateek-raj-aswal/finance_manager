@@ -1,0 +1,351 @@
+/* Existing styles + New styles */
+
+/* ... existing table styles ... */
+/* I will copy previous logic and extend it to avoid breaking previous styles */
+.transactions-section {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.section-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.add-btn {
+    background: var(--accent-green);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Add Form */
+.add-form {
+    background: var(--bg-panel-soft);
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border-soft);
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.name-input,
+.amount-input {
+    padding: 8px 12px;
+    background: var(--bg-main);
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    color: var(--text-primary);
+}
+
+.name-input {
+    flex: 2;
+}
+
+.amount-input {
+    flex: 1;
+}
+
+.save-btn {
+    background: var(--accent-blue);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border-soft);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 8px 0 0;
+}
+
+/* Table */
+.transactions-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.transactions-table th,
+.transactions-table td {
+    padding: 8px;
+    border-bottom: 1px solid var(--border-soft);
+    text-align: left;
+}
+
+.transactions-table th {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.month-col {
+    width: 80px;
+    /* Reduced to fit 12 months */
+    text-align: center;
+}
+
+.total-col {
+    width: 100px;
+    text-align: right;
+    font-weight: 600;
+}
+
+.actions-col {
+    width: 80px;
+    text-align: center;
+}
+
+/* Cell Wrapper for Actuals */
+.cell-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+}
+
+.amount-cell {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    text-align: right;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+.amount-cell:focus {
+    background: var(--bg-panel-soft);
+    outline: none;
+}
+
+.actual-check input {
+    cursor: pointer;
+    width: 14px;
+    height: 14px;
+    accent-color: var(--accent-green);
+}
+
+.name-input-inline {
+    width: 100%;
+    background: var(--bg-main);
+    border: 1px solid var(--border-soft);
+    color: var(--text-primary);
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    opacity: 0.7;
+    padding: 4px;
+}
+
+.icon-btn:hover {
+    opacity: 1;
+}
+
+.totals-row {
+    background: var(--bg-panel-soft);
+}
+
+/* Modal Styles */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal {
+    background: var(--bg-panel);
+    padding: 24px;
+    border-radius: 12px;
+    width: 400px;
+    max-width: 90vw;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border-soft);
+}
+
+.modal h3 {
+    margin: 0 0 4px;
+    font-size: 18px;
+}
+
+.subtitle {
+    margin: 0 0 16px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.field {
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 10px;
+    background: var(--bg-main);
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    color: var(--text-primary);
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.existing-actuals {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-soft);
+}
+
+.existing-actuals h4 {
+    margin: 0 0 12px;
+    font-size: 14px;
+}
+
+.existing-actuals ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.existing-actuals li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 13px;
+}
+
+.tag {
+    font-size: 10px;
+    background: var(--accent-blue-dim);
+    color: var(--accent-blue);
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+.delete-small {
+    color: var(--accent-red);
+    font-size: 16px;
+}
+
+/* Month Selector */
+.month-selector {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0;
+}
+
+.month-chip {
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border-soft);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.month-chip.active {
+    background: var(--accent-blue);
+    color: white;
+    border-color: var(--accent-blue);
+}
+
+.month-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.text-btn {
+    background: none;
+    border: none;
+    color: var(--accent-blue);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 0;
+    text-decoration: underline;
+}
+
+/* Check Button */
+.check-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--border-soft);
+    background: transparent;
+    color: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    padding: 0;
+    font-size: 14px;
+}
+
+.check-btn:hover {
+    border-color: var(--accent-green);
+}
+
+.check-btn.active {
+    background: var(--accent-green);
+    border-color: var(--accent-green);
+    color: white;
+}

@@ -1,0 +1,13 @@
+{
+  "category": "EMERGENCY",
+  "items": [
+    {
+      "name": "Liquid Mutual Fund",
+      "monthly": 10000
+    },
+    {
+      "name": "Savings Account",
+      "monthly": 4500
+    }
+  ]
+}

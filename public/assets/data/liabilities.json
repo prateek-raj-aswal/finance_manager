@@ -1,0 +1,172 @@
+{
+  "liabilities": [
+    {
+      "id": "axis_cc",
+      "type": "CREDIT_CARD",
+      "name": "Axis Credit Card",
+      "linkedCategory": "NEEDS",
+      "countInBudget": true,
+      "items": [
+        {
+          "name": "Waves EMI",
+          "monthly": {
+            "JUL": 1113.14,
+            "AUG": 1113.14,
+            "SEP": 1113.14,
+            "OCT": 1113.14
+          }
+        },
+        {
+          "name": "Airfare EMI",
+          "monthly": {
+            "JUL": 845.86,
+            "AUG": 845.86
+          }
+        },
+        {
+          "name": "iPlanet",
+          "monthly": {
+            "JUL": 4887.09,
+            "AUG": 4887.09,
+            "SEP": 4887.09,
+            "OCT": 4887.09,
+            "NOV": 4887.09,
+            "DEC": 4887.09,
+            "JAN": 4887.09,
+            "FEB": 4887.09,
+            "MAR": 4887.09,
+            "APR": 4887.09,
+            "MAY": 4887.09,
+            "JUN": 4887.09
+          }
+        },
+        {
+          "name": "MakeMyTrip",
+          "monthly": {
+            "JUL": 556.06,
+            "AUG": 556.06,
+            "SEP": 556.06,
+            "OCT": 556.06
+          }
+        },
+        {
+          "name": "Airfare 2",
+          "monthly": {
+            "JUL": 577.21,
+            "AUG": 577.21,
+            "SEP": 577.21
+          }
+        },
+        {
+          "name": "Small PDF",
+          "monthly": {
+            "JUL": 2261.71,
+            "AUG": 2261.71
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "hdfc_cc",
+      "type": "CREDIT_CARD",
+      "name": "HDFC Bank Credit Card",
+      "linkedCategory": "NEEDS",
+      "countInBudget": true,
+      "items": [
+        {
+          "name": "Credit Card EMI",
+          "monthly": {
+            "JUL": 15552
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "baroda_home_loan",
+      "type": "HOME_LOAN",
+      "name": "Bank of Baroda Home Loan",
+      "linkedCategory": "NEEDS",
+      "countInBudget": true,
+      "items": [
+        {
+          "name": "Home Loan EMI",
+          "monthly": {
+            "AUG": 20000,
+            "SEP": 20000,
+            "OCT": 20000,
+            "NOV": 20000,
+            "DEC": 20000,
+            "JAN": 20000,
+            "FEB": 20000,
+            "MAR": 20000,
+            "APR": 20000,
+            "MAY": 20000,
+            "JUN": 20000
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "kreditbee",
+      "type": "PERSONAL_LOAN",
+      "name": "KreditBee Loan",
+      "linkedCategory": "NEEDS",
+      "countInBudget": true,
+      "items": [
+        {
+          "name": "Loan EMI",
+          "monthly": {
+            "JUL": 5445,
+            "AUG": 5445
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "gautam_loan",
+      "type": "FRIEND_OR_FAMILY_LOAN",
+      "name": "Gautam’s Loan",
+      "linkedCategory": "NEEDS",
+      "countInBudget": true,
+      "items": [
+        {
+          "name": "Personal Repayment",
+          "monthly": {
+            "JUL": 10000,
+            "AUG": 10000,
+            "SEP": 10000,
+            "OCT": 10000
+          }
+        }
+      ]
+    },
+
+    {
+      "id": "axis_personal_loan",
+      "type": "PERSONAL_LOAN",
+      "name": "Axis Bank Personal Loan",
+      "linkedCategory": "NEEDS",
+      "countInBudget": true,
+      "items": [
+        {
+          "name": "Loan EMI",
+          "monthly": {
+            "JUL": 23769,
+            "AUG": 23769,
+            "SEP": 23769,
+            "OCT": 23769,
+            "NOV": 23769,
+            "DEC": 23769,
+            "JAN": 23769,
+            "FEB": 23769,
+            "MAR": 23769
+          }
+        }
+      ]
+    }
+  ]
+}

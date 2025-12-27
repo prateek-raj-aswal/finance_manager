@@ -1,0 +1,56 @@
+.alloc {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+.alloc th {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding-bottom: 10px;
+}
+
+.alloc td {
+    text-align: center;
+    padding: 12px 6px;
+    border-top: 1px solid var(--border-soft);
+}
+
+.cat {
+    text-align: left;
+    font-weight: 600;
+}
+
+.cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.pct {
+    color: var(--accent-green);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.amt {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.amt.expected {
+    color: var(--text-muted);
+}
+
+.amt.spent {
+    color: var(--accent-blue);
+    font-size: 11px;
+    font-style: italic;
+    opacity: 0.85;
+}
+
+.warn {
+    color: #f87171;
+}

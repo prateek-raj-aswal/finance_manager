@@ -1,0 +1,33 @@
+<table class="alloc">
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th *ngFor="let m of months">{{ m }}</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let c of categories">
+      <td class="cat">{{ c }}</td>
+
+      <td *ngFor="let m of months; let i = index">
+        <div class="cell">
+          <!-- Expected percentage of monthly income -->
+          <div class="pct" [class.warn]="isOverBudget(c, i)">
+            {{ expectedPercent(c, i) | number:'1.1-1' }}%
+          </div>
+
+          <!-- Expected amount in rupees -->
+          <div class="amt expected">
+            ₹{{ expectedAmount(c, i) | number }}
+          </div>
+
+          <!-- Actual amount spent so far -->
+          <div class="amt spent">
+            Spent: ₹{{ actualSpent(c, i) | number }}
+          </div>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>

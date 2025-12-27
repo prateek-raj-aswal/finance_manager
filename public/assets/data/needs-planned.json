@@ -1,0 +1,32 @@
+{
+  "transactions": [
+    {
+      "name": "Phone",
+      "monthly": { "JAN": 825, "FEB": 825, "MAR": 825, "APR": 825, "MAY": 825, "JUN": 825, "JUL": 825, "AUG": 825, "SEP": 825, "OCT": 825, "NOV": 825, "DEC": 825 }
+    },
+    {
+      "name": "Travelling",
+      "monthly": { "JAN": 7500, "FEB": 7500, "MAR": 7500, "APR": 7500, "MAY": 7500, "JUN": 7500, "JUL": 7500, "AUG": 7500, "SEP": 7500, "OCT": 7500, "NOV": 7500, "DEC": 7500 }
+    },
+    {
+      "name": "Food",
+      "monthly": { "JAN": 7500, "FEB": 7500, "MAR": 7500, "APR": 7500, "MAY": 7500, "JUN": 7500, "JUL": 7500, "AUG": 7500, "SEP": 7500, "OCT": 7500, "NOV": 7500, "DEC": 7500 }
+    },
+    {
+      "name": "Utilities",
+      "monthly": { "JAN": 1500, "FEB": 1500, "MAR": 1500, "APR": 1500, "MAY": 1500, "JUN": 1500, "JUL": 1500, "AUG": 1500, "SEP": 1500, "OCT": 1500, "NOV": 1500, "DEC": 1500 }
+    },
+    {
+      "name": "Max Life Term Insurance",
+      "monthly": { "JAN": 1768.57, "FEB": 1768.57, "MAR": 1768.57, "APR": 1768.57, "MAY": 1768.57, "JUN": 1768.57, "JUL": 1768.57, "AUG": 1768.57, "SEP": 1768.57, "OCT": 1768.57, "NOV": 1768.57, "DEC": 1768.57 }
+    },
+    {
+      "name": "LIC",
+      "monthly": { "JAN": 4200, "APR": 4200, "JUL": 4200, "OCT": 4200 }
+    },
+    {
+      "name": "Rent",
+      "monthly": { "JAN": 12000, "FEB": 12000, "MAR": 12000, "APR": 12000, "MAY": 12000, "JUN": 12000, "JUL": 12000, "AUG": 12000, "SEP": 12000, "OCT": 12000, "NOV": 12000, "DEC": 12000 }
+    }
+  ]
+}

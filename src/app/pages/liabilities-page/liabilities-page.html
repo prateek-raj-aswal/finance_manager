@@ -1,0 +1,62 @@
+<div class="page-container">
+
+    <div class="page-header">
+        <h1>🏦 Liabilities & Loans</h1>
+        <p class="subtitle">Detailed breakdown of debts, EMIs, and repayments.</p>
+    </div>
+
+    <div class="liabilities-list">
+        <div class="liability-card" *ngFor="let liability of liabilities">
+
+            <!-- Header / Summary Row -->
+            <div class="liability-header" (click)="toggleCollapse(liability)">
+                <div class="header-main">
+                    <h3>{{ liability.name }}</h3>
+                    <span class="badge" [class.cc]="liability.type==='CREDIT_CARD'"
+                        [class.loan]="liability.type.includes('LOAN')">{{ liability.type.replace('_', ' ') }}</span>
+                </div>
+                <div class="header-summary">
+                    <span class="outstanding">Annual Total: <strong>₹{{ getLiabilityTotal(liability) | number:'1.0-0'
+                            }}</strong></span>
+                    <span class="toggle-icon">{{ liability.isCollapsed ? '▼' : '▲' }}</span>
+                </div>
+            </div>
+
+            <!-- Collapsible Detailed Table -->
+            <div class="liability-details" *ngIf="!liability.isCollapsed">
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="item-col">Item Name</th>
+                                <th *ngFor="let m of months">{{ m }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of liability.items">
+                                <td class="item-col">{{ item.name }}</td>
+                                <td *ngFor="let m of months">
+                                    <input type="number" [ngModel]="item.monthly[m]"
+                                        (ngModelChange)="updateItemAmount(liability, item, m, $event)"
+                                        class="amount-input" placeholder="-">
+                                </td>
+                            </tr>
+                            <tr class="total-row">
+                                <td><strong>Total</strong></td>
+                                <td *ngFor="let m of months">
+                                    <strong>{{ getMonthlyTotal(liability, m) | number:'1.0-0' }}</strong>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer">
+                    <button class="add-subitem-btn" (click)="addSubItem(liability)">+ Add Sub-item</button>
+                    <span class="hint" *ngIf="liability.countInBudget">✅ Included in Budget ({{ liability.linkedCategory
+                        | titlecase }})</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

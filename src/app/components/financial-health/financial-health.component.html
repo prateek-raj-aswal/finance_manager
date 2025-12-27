@@ -1,0 +1,23 @@
+<div class="health-dashboard">
+    <h2>🩺 Financial Health Overview</h2>
+
+    <div class="sections-container">
+        <div class="health-section" *ngFor="let sec of sections">
+            <div class="section-header" (click)="toggle(sec)">
+                <h3>{{ sec | titlecase }} Health</h3>
+                <span class="toggle-icon">{{ collapsed[sec] ? '▼' : '▲' }}</span>
+            </div>
+
+            <div class="section-grid" *ngIf="!collapsed[sec]">
+                <div class="metric-card" *ngFor="let m of getMetricsFor(sec)" [ngClass]="m.status.toLowerCase()">
+                    <div class="metric-name">
+                        {{ m.name }}
+                        <span class="info-icon" [title]="m.tooltip">ⓘ</span>
+                    </div>
+                    <div class="metric-value">{{ m.formattedValue }}</div>
+                    <div class="metric-formula">{{ m.formula }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

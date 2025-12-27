@@ -1,0 +1,60 @@
+<div class="dashboard">
+    <div class="header">
+        <h1>📊 Financial Plan – {{ currentYear$ | async }}</h1>
+        <div class="view-toggle">
+            <button class="toggle-btn" [class.active]="viewMode === 'YEAR'" (click)="setView('YEAR')">Year View</button>
+            <button class="toggle-btn" [class.active]="viewMode === 'OVERVIEW'" (click)="setView('OVERVIEW')">5-Year
+                Strategy</button>
+        </div>
+    </div>
+
+    <ng-container *ngIf="viewMode === 'YEAR'">
+        <app-metrics-cards></app-metrics-cards>
+        <app-financial-health></app-financial-health>
+
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Yearly Allocation Trend</h2>
+                <button class="menu-btn" (click)="openBudgetConfig()" title="Budget Configuration">⋮</button>
+            </div>
+            <app-allocation-table [data]="data" [monthlyIncome]="monthlyIncome" [budgetPercent]="budgetPercent">
+            </app-allocation-table>
+        </section>
+
+        <section class="panel">
+            <h2>Total Plan vs Actual</h2>
+            <app-charts [title]="'Plan vs Actual'" [plannedData]="totalPlanned" [actualData]="totalActual"
+                [customMax]="monthlyIncome">
+            </app-charts>
+        </section>
+    </ng-container>
+
+    <ng-container *ngIf="viewMode === 'OVERVIEW'">
+        <app-five-year-overview></app-five-year-overview>
+    </ng-container>
+
+</div>
+
+<div class="modal-backdrop" *ngIf="showBudgetModal" (click)="closeBudgetConfig()">
+    <div class="modal" (click)="$event.stopPropagation()">
+
+        <h2>Budget Configuration</h2>
+
+        <div class="field">
+            <label>Monthly In-Hand Income</label>
+            <input type="number" [ngModel]="tempIncome" (ngModelChange)="tempIncome = $event" />
+        </div>
+
+        <div class="field" *ngFor="let c of categories">
+            <label>{{ c | titlecase }} %</label>
+            <input type="number" [ngModel]="getTempBudgetPercent(c)"
+                (ngModelChange)="setTempBudgetPercent(c, $event)" />
+        </div>
+
+        <div class="actions">
+            <button class="secondary" (click)="closeBudgetConfig()">Cancel</button>
+            <button class="primary" (click)="saveBudgetConfig()">Save</button>
+        </div>
+
+    </div>
+</div>

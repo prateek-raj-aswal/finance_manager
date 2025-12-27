@@ -1,0 +1,35 @@
+<div class="chart-container">
+  <h4>{{ title }}</h4>
+  <div class="chart-area">
+    <!-- Y-Axis Lines (Background) -->
+    <div class="grid-lines">
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+      <div class="line"></div>
+    </div>
+
+    <!-- Bars -->
+    <div class="bars-container">
+      <div class="month-group" *ngFor="let m of months; let i = index">
+        <div class="bars">
+          <!-- Planned Bar -->
+          <div class="bar planned" [style.height.%]="getHeight(plannedData[i] || 0)"
+            [title]="'Planned: ' + (plannedData[i] | number)">
+          </div>
+          <!-- Actual Bar -->
+          <div class="bar actual" [style.height.%]="getHeight(actualData[i] || 0)"
+            [title]="'Actual: ' + (actualData[i] | number)">
+          </div>
+        </div>
+        <span class="label">{{ m }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="dot planned"></span> Planned</div>
+    <div class="legend-item"><span class="dot actual"></span> Actual</div>
+  </div>
+</div>

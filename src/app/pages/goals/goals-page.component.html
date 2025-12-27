@@ -1,0 +1,85 @@
+<div class="page-container">
+    <div class="header">
+        <h1>🎯 Financial Goals</h1>
+        <button class="add-btn" (click)="openAddForm()">+ New Goal</button>
+    </div>
+
+    <!-- Modal for Add/Edit -->
+    <div class="modal-backdrop" *ngIf="showModal" (click)="cancelModal()">
+        <div class="modal" (click)="$event.stopPropagation()">
+            <h3>{{ isEditing ? 'Edit Goal' : 'New Goal' }}</h3>
+
+            <div class="field">
+                <label>Goal Name</label>
+                <input type="text" [(ngModel)]="goalName" placeholder="e.g. House Down Payment">
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label>Target Amount (₹)</label>
+                    <input type="number" [(ngModel)]="goalTargetAmount">
+                </div>
+                <div class="field">
+                    <label>Already Saved (₹)</label>
+                    <input type="number" [(ngModel)]="goalCurrentValue" placeholder="Initial amount">
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label>Start Date</label>
+                    <input type="month" [(ngModel)]="goalStartDate">
+                </div>
+                <div class="field">
+                    <label>Target Date</label>
+                    <input type="month" [(ngModel)]="goalTargetDate">
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Monthly Contribution (SIP)</label>
+                <input type="number" [(ngModel)]="goalMonthlySIP">
+            </div>
+
+            <div class="actions">
+                <button class="primary" (click)="saveGoal()">{{ isEditing ? 'Save Changes' : 'Create Goal' }}</button>
+                <button class="secondary" (click)="cancelModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="goals-grid">
+        <div class="goal-card" *ngFor="let goal of goals">
+            <div class="card-header">
+                <h3>{{ goal.name }}</h3>
+                <div class="card-actions">
+                    <button class="icon-btn edit" (click)="openEditForm(goal)" title="Edit">✏️</button>
+                    <button class="icon-btn delete" (click)="deleteGoal(goal.id)" title="Delete">🗑️</button>
+                </div>
+            </div>
+
+            <div class="card-meta">
+                <span>Target: <strong>₹{{ goal.targetAmount | number }}</strong></span>
+                <span *ngIf="goal.targetDate">{{ goal.targetDate }} ({{ getDurationText(goal) }})</span>
+            </div>
+
+            <div class="timeline-meta" *ngIf="goal.startDate">
+                <small class="muted">Start: {{ goal.startDate }}</small>
+            </div>
+
+            <div class="progress-section">
+                <div class="progress-labels">
+                    <span class="current">₹{{ progressMap[goal.id] | number }}</span>
+                    <span class="percent">{{ getPercent(goal) | number:'1.0-1' }}%</span>
+                </div>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" [style.width.%]="getPercent(goal)"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="empty-state" *ngIf="goals.length === 0">
+            <p>No goals defined yet. Start planning!</p>
+        </div>
+    </div>
+</div>

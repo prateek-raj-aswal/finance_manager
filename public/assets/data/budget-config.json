@@ -1,0 +1,10 @@
+{
+  "year": 2026,
+  "monthlyIncome": 145000,
+  "budgetPercent": {
+    "NEEDS": 33.4,
+    "WANTS": 6.0,
+    "INVESTMENTS": 18.1,
+    "EMERGENCY": 7.2
+  }
+}

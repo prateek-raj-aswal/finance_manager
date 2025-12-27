@@ -1,0 +1,30 @@
+{
+  "category": "INVESTMENTS",
+  "monthlyTotal": 36250,
+  "funds": [
+    {
+      "fundName": "100 index fund direct",
+      "sip": 1000,
+      "goal": "Home",
+      "liquid": false
+    },
+    {
+      "fundName": "Nippon India liquid",
+      "sip": 1000,
+      "goal": "Emergency fund",
+      "liquid": true
+    },
+    {
+      "fundName": "ICICI Prudential Large Cap",
+      "sip": 500,
+      "goal": "Studio",
+      "liquid": false
+    },
+    {
+      "fundName": "Aditya Birla Sun Life Liquid",
+      "sip": 500,
+      "goal": "Emergency fund",
+      "liquid": true
+    }
+  ]
+}
